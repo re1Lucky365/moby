@@ -1,3 +1,37 @@
+{
+  "icc": false,
+  "live-restore": true,
+  "no-new-privileges": true,
+  "userland-proxy": false,
+  "insecure-registries": [],
+  "default-ulimits": {
+    "nofile": {
+      "Name": "nofile",
+      "Hard": 65535,
+      "Soft": 65535
+    }
+  },
+  "default-address-pools": [
+    {
+      "base": "172.28.0.0/16",
+      "size": 24
+    },
+    {
+      "base": "172.29.0.0/16",
+      "size": 24
+    }
+  ],
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "20m",
+    "max-file": "5"
+  }
+}
+65535
+24
+sudo python3 -m json.tool /etc/docker/daemon.json >/dev/null && sudo systemctl restart docker
+docker info --format 'InsecureCIDRs: {{json .RegistryConfig.InsecureRegistryCIDRs}} | Pools: {{json .DefaultAddressPools}} | LiveRestore: {{.LiveRestoreEnabled}}'
+65535
 The Moby Project
 ================
 
